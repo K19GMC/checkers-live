@@ -56,7 +56,11 @@ export default function Privacy() {
         </p>
 
         <h2 style={h2}>Children</h2>
-        <p style={{ margin: 0 }}>The game is not directed at children under 13.</p>
+        <p style={{ margin: 0 }}>
+          Checkers Live is made for players of all ages, including children. There are no accounts
+          and no ads. A player only enters a nickname, and may choose to add a photo for their
+          avatar.
+        </p>
 
         <h2 style={h2}>The Android app</h2>
         <p style={{ margin: 0 }}>
