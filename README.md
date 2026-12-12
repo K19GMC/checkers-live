@@ -8,7 +8,7 @@ Built with Next.js 15, React 19, and Upstash Redis.
 
 - **Live tournaments** — players are paired randomly each round; losers are eliminated.
 - **Odd player out gets a bye** — one player sits out each round as "safe" when the count is odd.
-- **Timed games** — 45 seconds per move, 6 minutes per round. Running out of time or leaving forfeits the game; a round timeout is a draw and both players advance.
+- **Timed games** — 45 seconds per move, 15 minutes per round. Running out of time or leaving forfeits the game; a round timeout is a draw and both players advance.
 - **Watch the bracket** — the host sees every match, the featured board, and who is left.
 - **Emotes** — send a quick reaction to your opponent.
 - **Blobatar avatars** — every player gets a unique geometric avatar generated from their nickname, with an optional camera photo.
