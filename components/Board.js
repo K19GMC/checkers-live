@@ -19,7 +19,6 @@ export default function Board({ game, flip = false, canMove = false, onMove }) {
   const order = flip ? [...idx].reverse() : idx;
   return (
     <div className="board-wrap">
-      {captures.length > 0 && <p className="capture-tip" role="status"><strong>Capture available</strong><span>Suggested, not required</span></p>}
       <div className="board" role="grid" aria-label="Checkers board">
         {order.map(r => order.map(c => {
           const p = game.board[r][c];
@@ -29,9 +28,9 @@ export default function Board({ game, flip = false, canMove = false, onMove }) {
           const label = `${p ? (p.toLowerCase() === 'w' ? 'White' : 'Red') + (p === p.toUpperCase() ? ' king' : ' piece') : 'Empty'}, row ${r + 1}, column ${c + 1}${hasCaptureFrom([r, c]) ? ', capture available' : ''}`;
           return (
             <button type="button" key={r + '-' + c} disabled={!canMove} aria-label={label}
-              className={'sq' + ((r + c) % 2 ? ' d' : '') + (isSel ? ' sel' : '') + (isTgt ? ' tgt' : '') + (isCapTgt ? ' cap-tgt' : '') + (hasCaptureFrom([r, c]) ? ' cap-source' : '')}
+              className={'sq' + ((r + c) % 2 ? ' d' : '') + (isSel ? ' sel' : '') + (isTgt ? ' tgt' : '') + (isCapTgt ? ' cap-tgt' : '')}
               onClick={() => click(r, c)}>
-              {p && <span className={'pc ' + p.toLowerCase() + (movable([r, c]) ? ' can' : '')}>{p === p.toUpperCase() ? '♛' : ''}</span>}
+              {p && <span className={'pc ' + p.toLowerCase() + (movable([r, c]) ? ' can' : '') + (hasCaptureFrom([r, c]) ? ' cap' : '')}>{p === p.toUpperCase() ? '♛' : ''}</span>}
             </button>
           );
         }))}

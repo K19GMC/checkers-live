@@ -130,6 +130,9 @@ export default function Room() {
   const color = myMatch && myMatch.white === v.me ? 'w' : 'b';
   const opponent = myMatch ? player(color === 'w' ? myMatch.black : myMatch.white) : null;
   const emoteFor = id => [...(myMatch?.emotes || [])].reverse().find(e => e.playerId === id && now - e.at < 5000)?.symbol;
+  const emoteButton = symbol => (
+    <button type="button" key={symbol} disabled={busy} aria-label={`Send ${symbol}`} onClick={async () => { if (await act({ action: 'emote', symbol })) setEmotesOpen(false); }}>{symbol}</button>
+  );
   return (
     <main className="c">
       <div className="bar"><span>Round {v.round}</span><span>{alive.length} left</span><span>Round timer {fmt(v.roundEndsAt - now)}</span></div>
@@ -140,14 +143,25 @@ export default function Room() {
           <PlayerBadge player={opponent} color={color === 'w' ? 'Red' : 'White'} emote={emoteFor(opponent?.id)} />
         </div>
         <p className={'turn' + (mg.turn === color ? ' mine' : '')}>{mg.turn === color ? 'Your turn' : `${opponent?.nickname}'s turn`} · {fmt(mg.deadline - now)}</p>
-        <Board game={mg} flip={color === 'b'} canMove={mg.turn === color && !busy} onMove={move} />
-        <div className="match-actions">
-          <button type="button" className="emote-toggle" aria-expanded={emotesOpen} aria-controls="emote-picker" onClick={() => setEmotesOpen(x => !x)}>☺ Emotes</button>
-          <button type="button" className="leave" onClick={() => setLeaveOpen(true)}>Leave match</button>
+        <div className="match-stage">
+          <div className="stage-main">
+            <Board game={mg} flip={color === 'b'} canMove={mg.turn === color && !busy} onMove={move} />
+            <div className="match-actions">
+              <button type="button" className="emote-toggle" aria-expanded={emotesOpen} aria-controls="emote-rail-left emote-rail-right" onClick={() => setEmotesOpen(x => !x)}>☺ Emotes</button>
+              <button type="button" className="leave" onClick={() => setLeaveOpen(true)}>Leave match</button>
+            </div>
+          </div>
+          {emotesOpen && (
+            <div className="emote-rails">
+              <div id="emote-rail-left" className="emote-rail emote-rail--left" aria-label="Send an emote">
+                {EMOTES.slice(0, 4).map(emoteButton)}
+              </div>
+              <div id="emote-rail-right" className="emote-rail emote-rail--right" aria-label="Send an emote">
+                {EMOTES.slice(4).map(emoteButton)}
+              </div>
+            </div>
+          )}
         </div>
-        {emotesOpen && <div id="emote-picker" className="emote-picker" aria-label="Send an emote">
-          {EMOTES.map(symbol => <button type="button" key={symbol} disabled={busy} aria-label={`Send ${symbol}`} onClick={async () => { if (await act({ action: 'emote', symbol })) setEmotesOpen(false); }}>{symbol}</button>)}
-        </div>}
       </> : myMatch?.draw ? <div className="msg">Time’s up — you both advance!<span>Next round starts when the other games finish.</span></div>
         : me?.status === 'safe' ? <div className="msg">🛡️ You're safe this round. Sit tight!</div>
         : me?.status === 'eliminated' ? <><div className="msg">You're out. Watch the rest!</div>{featured && <Board game={featured.game} />}</>
